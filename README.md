@@ -2,7 +2,9 @@
 
 📌 **Project Overview**
 
-This project focuses on predicting **solar power output levels (Low / Medium / High)** using historical weather data from **Aswan, Egypt**, one of the highest solar radiation regions in the world. Due to climate variability, accurate solar forecasting is essential for **grid stability, energy planning, and renewable energy integration**.
+This course project explores historical weather data from **Aswan, Egypt**, one of the highest solar radiation regions in the world, and compares several classifiers. Solar forecasting matters for **grid stability, energy planning, and renewable energy integration**.
+
+> **Important note on the target:** in `Project.ipynb` the classification target (`Temp_Bin`) is the average temperature (`AvgTemperture`) cut into Low / Medium / High bins (cut points 70 and 85). `AvgTemperture` is also left in the feature set, so the models can read the answer from a feature. The accuracies below therefore mostly show how well each model recovers that binning, **not** how well it forecasts solar power output. The notebook also contains a separate regression on the `Solar(PV)` column. A fair solar-output experiment would remove `AvgTemperture` from the features; this has not been re-run.
 
 The project applies a **complete data science pipeline**, including preprocessing, statistical validation, dimensionality reduction, and multiple machine learning models, with a strong emphasis on **model comparison and interpretability**.
 
@@ -13,7 +15,7 @@ The project applies a **complete data science pipeline**, including preprocessin
 - Apply statistical tests to validate feature significance  
 - Reduce dimensionality using **PCA, LDA, and SVD**  
 - Train and compare multiple **machine learning and neural network models**  
-- Identify the most accurate and reliable solar power prediction model  
+- Compare the accuracy of the models on the temperature-category target  
 
 ---
 
@@ -27,9 +29,9 @@ The project applies a **complete data science pipeline**, including preprocessin
   - Humidity  
   - Wind Speed  
   - Atmospheric Pressure  
-- **Target Variable:**
-  - Solar Power Output (PV)  
-  - Categorized into **Low / Medium / High**
+- **Classification target:**
+  - Temperature category (Low / Medium / High), derived from Average Temperature  
+- **Other column:** Solar Power Output (`Solar(PV)`), used in the regression part only
 
 ---
 
@@ -68,7 +70,7 @@ The following statistical tests were applied to validate feature relevance:
 ---
 
 ### 4️⃣ Machine Learning Models
-Models were trained using **80/20 train-test split** and **10-Fold Cross-Validation**:
+Models were trained using an **80/20 train-test split** (about 80 test rows, so each 1.25% step is one row); the notebook also runs cross-validation:
 
 - Naive Bayes (Gaussian)
 - Decision Tree (Entropy – ID3 / C4.5)
@@ -81,7 +83,7 @@ Models were trained using **80/20 train-test split** and **10-Fold Cross-Validat
 
 ## 📊 Results Summary
 
-| Model | Accuracy |
+| Model | Test accuracy (target = temperature category) |
 |------|---------|
 | **Decision Tree (Entropy)** | **98.75%** ✅ |
 | FFNN | 97.50% |
@@ -93,19 +95,19 @@ Models were trained using **80/20 train-test split** and **10-Fold Cross-Validat
 | PCA Classifier | 83.75% |
 
 🔍 **Key Insight:**  
-The **Decision Tree (Entropy)** model achieved the highest accuracy, while **Naive Bayes** performed exceptionally well on discretized data, proving that simpler models can outperform complex ones when preprocessing is done correctly.
+The **Decision Tree (Entropy)** model scored highest. Because the target is a binned version of one of the input features, high scores are expected and should not be read as solar-forecasting performance. The test set is small (about 80 rows), so differences of a few points are not meaningful.
 
 ---
 
 ## 🏆 Key Contributions
-- Developed a **solar forecasting framework** tailored to Aswan’s climate  
-- Demonstrated the effectiveness of **probabilistic models on binned data**  
-- Applied rigorous **statistical validation techniques**  
-- Achieved **near-perfect classification accuracy** using interpretable models  
+- Built a full preprocessing, statistical-testing and dimensionality-reduction pipeline on Aswan weather data  
+- Compared classical and neural classifiers on the same split  
+- Applied statistical tests (Chi-Square, ANOVA, T-test, Z-test) to the features  
 
 ---
 
 ## 🚀 Future Work
+- Remove `AvgTemperture` from the features (or use a target not derived from a feature) and re-run the comparison  
 - Expand dataset to multiple years for seasonal analysis  
 - Transition from classification to **solar power regression (kW prediction)**  
 - Implement **hybrid CNN–LSTM models**  
