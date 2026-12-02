@@ -115,6 +115,15 @@ The **Decision Tree (Entropy)** model scored highest. Because the target is a bi
 
 ---
 
+## ▶️ How to Run
+
+```bash
+pip install -r requirements.txt
+jupyter notebook Project.ipynb
+```
+
+The dataset `AswanData_weatherdata.csv` is in the repo root, next to the notebook.
+
 ## 🛠️ Technologies Used
 - Python  
 - NumPy, Pandas  
